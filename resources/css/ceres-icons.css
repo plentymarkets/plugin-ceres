@@ -4837,6 +4837,14 @@
   background-image: url("../images/flags/4x3/no.svg");
 }
 
+.flag-icon-et {
+  background-image: url("../images/flags/4x3/ee.svg");
+}
+
+.flag-icon-ga {
+  background-image: url("../images/flags/4x3/ie.svg");
+}
+
 .flag-icon-ic {
   background-image: url("../images/flags/ic.svg");
 }
