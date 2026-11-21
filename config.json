@@ -3540,6 +3540,34 @@
                             {
                                 "value": "vn",
                                 "caption": "Config.languageActiveLanguagesVn"
+                            },
+                            {
+                                "value": "et",
+                                "caption": "Config.languageActiveLanguagesEt"
+                            },
+                            {
+                                "value": "fi",
+                                "caption": "Config.languageActiveLanguagesFi"
+                            },
+                            {
+                                "value": "ga",
+                                "caption": "Config.languageActiveLanguagesGa"
+                            },
+                            {
+                                "value": "hr",
+                                "caption": "Config.languageActiveLanguagesHr"
+                            },
+                            {
+                                "value": "lv",
+                                "caption": "Config.languageActiveLanguagesLv"
+                            },
+                            {
+                                "value": "lt",
+                                "caption": "Config.languageActiveLanguagesLt"
+                            },
+                            {
+                                "value": "hu",
+                                "caption": "Config.languageActiveLanguagesHu"
                             }
                         ]
                     }

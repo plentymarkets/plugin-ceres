@@ -2146,6 +2146,16 @@ $flag-icon-square-path: '/1x1' !default;
     background-image: url("../images/flags/4x3/no.svg");
 }
 
+// The language codes "et" (Estonian) and "ga" (Irish) are not the country codes of their flags:
+// flag-icon-css maps them to Ethiopia and Gabon.
+.flag-icon-et {
+    background-image: url("../images/flags/4x3/ee.svg");
+}
+
+.flag-icon-ga {
+    background-image: url("../images/flags/4x3/ie.svg");
+}
+
 .flag-icon-ic {
     background-image: url("../images/flags/ic.svg");
 }

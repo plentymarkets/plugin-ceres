@@ -52,7 +52,14 @@ class CeresLanguageConfig extends PluginConfig
                 'ru',
                 'sk',
                 'cn',
-                'vn'
+                'vn',
+                'et',
+                'fi',
+                'ga',
+                'hr',
+                'lv',
+                'lt',
+                'hu'
             ],
             [
                 'de'

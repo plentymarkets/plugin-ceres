@@ -31,7 +31,14 @@ class LanguagesHelper
         'ru',
         'sk',
         'cn',
-        'vn'
+        'vn',
+        'et',
+        'fi',
+        'ga',
+        'hr',
+        'lv',
+        'lt',
+        'hu'
     ];
     
     /**

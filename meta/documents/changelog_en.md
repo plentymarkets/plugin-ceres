@@ -2,6 +2,10 @@
 
 ## unreleased
 
+### Added
+
+- The languages Estonian, Finnish, Irish, Croatian, Latvian, Lithuanian and Hungarian can now be selected as active languages and as browser languages in the **plentyShop LTS assistant** and in the plugin configuration. The language names are displayed in the language selection of the shop header.
+
 ### TODO
 
 - On each existing ShopBuilder item-search page, edit the saved text in both **Code** widgets from the Item Search preset. Add `v-pre` to the tag-results `<span>`, the no-results `<p>`, the suggestion `<a>`, the heading's `searchString` `<span>`, and the no-results message `<p>`. Save the widgets; regenerating content alone does not update their saved text.
