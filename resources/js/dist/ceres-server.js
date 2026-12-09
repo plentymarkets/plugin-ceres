@@ -49745,16 +49745,10 @@ var render = function() {
               auto: "onload",
               display: "invisible"
             },
-            nativeOn: {
-              verified: function($event) {
-                return _vm.onVerified($event)
-              },
-              expired: function($event) {
-                return _vm.onExpired($event)
-              },
-              statechange: function($event) {
-                return _vm.onStateChange($event)
-              }
+            on: {
+              verified: _vm.onVerified,
+              expired: _vm.onExpired,
+              statechange: _vm.onStateChange
             }
           })
         : _vm._e(),

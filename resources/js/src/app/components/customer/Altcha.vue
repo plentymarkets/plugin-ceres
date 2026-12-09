@@ -8,9 +8,9 @@
             name="altchaWidget"
             auto="onload"
             display="invisible"
-            @verified.native="onVerified"
-            @expired.native="onExpired"
-            @statechange.native="onStateChange">
+            @verified="onVerified"
+            @expired="onExpired"
+            @statechange="onStateChange">
         </altcha-widget>
         <input type="hidden" name="altcha" :value="payload">
     </div>
