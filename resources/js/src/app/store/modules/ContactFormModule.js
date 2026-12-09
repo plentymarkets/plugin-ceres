@@ -162,6 +162,15 @@ const actions =
                             const formData    = serializeForm(event.target);
                             const formOptions = readFormOptions(event.target, formData);
 
+                            // The ALTCHA check must be solved before a contract withdrawal can be sent. IO rejects
+                            // contract withdrawals without the payload.
+                            if (isContractWithdrawal && !(formData.altcha && formData.altcha.value))
+                            {
+                                disableForm(event.target, false);
+                                NotificationService.warn(TranslationService.translate("Ceres::Template.contactAltchaRequired"));
+                                return;
+                            }
+
                             sendFile(event, recaptchaResponse).then((response) =>
                             {
                                 resetRecaptcha(recaptchaEl);
