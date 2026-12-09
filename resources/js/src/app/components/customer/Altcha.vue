@@ -17,6 +17,31 @@
 </template>
 
 <script>
+let widgetScript = null;
+
+/**
+ * The widget is a prebuilt ES module that is copied to resources/js/dist by `npm run build:altcha`. It is loaded
+ * as a plain script, as webpack 4 cannot parse its syntax, and only once, on pages that have the component.
+ */
+function loadWidgetScript()
+{
+    if (!widgetScript)
+    {
+        widgetScript = new Promise((resolve, reject) =>
+        {
+            const script = document.createElement("script");
+
+            script.type = "module";
+            script.src = window.__loadPluginChunk(App.publicPath + "altcha.min.js");
+            script.onload = resolve;
+            script.onerror = reject;
+            document.head.appendChild(script);
+        });
+    }
+
+    return widgetScript;
+}
+
 /**
  * ALTCHA proof-of-work captcha (https://altcha.org). The challenge is issued by the
  * shop-api microservice; the solved payload is submitted as the form field `altcha`
@@ -48,8 +73,7 @@ export default {
 
     mounted()
     {
-        // The widget is only needed on pages with a form, so it is loaded on demand.
-        import(/* webpackChunkName: "altcha" */ "altcha").then(() =>
+        loadWidgetScript().then(() =>
         {
             this.isLoaded = true;
         });
