@@ -13,6 +13,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var core_js_modules_es_promise_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(core_js_modules_es_promise_js__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var core_js_modules_es_object_to_string_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! core-js/modules/es.object.to-string.js */ "./node_modules/core-js/modules/es.object.to-string.js");
 /* harmony import */ var core_js_modules_es_object_to_string_js__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(core_js_modules_es_object_to_string_js__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _services_NotificationService__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../services/NotificationService */ "./resources/js/src/app/services/NotificationService.js");
+/* harmony import */ var _services_TranslationService__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../services/TranslationService */ "./resources/js/src/app/services/TranslationService.js");
 
 
 //
@@ -33,6 +35,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+
+
 var widgetScript = null;
 /**
  * The widget is a prebuilt ES module that is copied to resources/js/dist by `npm run build:altcha`. It is loaded
@@ -81,7 +85,14 @@ function loadWidgetScript() {
 
     loadWidgetScript().then(function () {
       _this.isLoaded = true;
+    }).catch(function () {
+      widgetScript = null;
+      _services_NotificationService__WEBPACK_IMPORTED_MODULE_2__["default"].error(_services_TranslationService__WEBPACK_IMPORTED_MODULE_3__["default"].translate("Ceres::Template.contactAltchaLoadFailed"));
     });
+    document.addEventListener("altchaReset", this.renew);
+  },
+  beforeDestroy: function beforeDestroy() {
+    document.removeEventListener("altchaReset", this.renew);
   },
   methods: {
     onVerified: function onVerified(event) {
@@ -93,8 +104,14 @@ function loadWidgetScript() {
       }
     },
     onExpired: function onExpired() {
-      this.payload = ""; // Challenges are single use and expire, so request and solve a new one.
+      this.renew();
+    },
 
+    /**
+     * Challenges are single use and expire, so a new one is requested after expiry and after every submission.
+     */
+    renew: function renew() {
+      this.payload = "";
       var widget = this.$refs.widget;
 
       if (widget && typeof widget.reset === "function") {

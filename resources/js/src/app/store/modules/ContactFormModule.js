@@ -208,6 +208,7 @@ const actions =
                                         {
                                             resetRecaptcha(recaptchaEl);
                                             event.target.reset();
+                                            document.dispatchEvent(new CustomEvent("altchaReset"));
                                             disableForm(event.target, false);
                                             NotificationService.success(
                                                 TranslationService.translate("Ceres::Template.contactSendSuccess")
@@ -224,6 +225,7 @@ const actions =
                                         .fail(response =>
                                         {
                                             resetRecaptcha(recaptchaEl);
+                                            document.dispatchEvent(new CustomEvent("altchaReset"));
                                             disableForm(event.target, false);
                                             let errorMsgKey = "Ceres::Template.contactSendFail";
 

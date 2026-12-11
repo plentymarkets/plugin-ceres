@@ -84214,6 +84214,7 @@ var actions = {
             ApiService.post(endpoint, payload).done(function (response) {
               resetRecaptcha(recaptchaEl);
               event.target.reset();
+              document.dispatchEvent(new CustomEvent("altchaReset"));
               disableForm(event.target, false);
               _services_NotificationService__WEBPACK_IMPORTED_MODULE_16__["default"].success(_services_TranslationService__WEBPACK_IMPORTED_MODULE_17__["default"].translate("Ceres::Template.contactSendSuccess")).closeAfter(3000);
               document.dispatchEvent(new CustomEvent("contactFormSent", {
@@ -84221,6 +84222,7 @@ var actions = {
               }));
             }).fail(function (response) {
               resetRecaptcha(recaptchaEl);
+              document.dispatchEvent(new CustomEvent("altchaReset"));
               disableForm(event.target, false);
               var errorMsgKey = "Ceres::Template.contactSendFail";
 

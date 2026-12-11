@@ -17,6 +17,9 @@
 </template>
 
 <script>
+import NotificationService from "../../services/NotificationService";
+import TranslationService from "../../services/TranslationService";
+
 let widgetScript = null;
 
 /**
@@ -76,7 +79,18 @@ export default {
         loadWidgetScript().then(() =>
         {
             this.isLoaded = true;
+        }).catch(() =>
+        {
+            widgetScript = null;
+            NotificationService.error(TranslationService.translate("Ceres::Template.contactAltchaLoadFailed"));
         });
+
+        document.addEventListener("altchaReset", this.renew);
+    },
+
+    beforeDestroy()
+    {
+        document.removeEventListener("altchaReset", this.renew);
     },
 
     methods:
@@ -96,9 +110,16 @@ export default {
 
         onExpired()
         {
+            this.renew();
+        },
+
+        /**
+         * Challenges are single use and expire, so a new one is requested after expiry and after every submission.
+         */
+        renew()
+        {
             this.payload = "";
 
-            // Challenges are single use and expire, so request and solve a new one.
             const widget = this.$refs.widget;
 
             if (widget && typeof widget.reset === "function")
