@@ -5,10 +5,12 @@
 ### Hinzugefügt
 
 - Die Sprachen Estnisch, Finnisch, Irisch, Kroatisch, Lettisch, Litauisch und Ungarisch können jetzt im **plentyShop LTS-Assistenten** und in der Plugin-Konfiguration als aktive Sprachen und als Browsersprachen ausgewählt werden. Die Sprachnamen werden in der Sprachauswahl im Header des Shops angezeigt.
+- Das Widerrufsformular ist jetzt durch eine [ALTCHA](https://altcha.org)-Proof-of-Work-Prüfung vor Spam geschützt. Die Challenge wird von der Shop-API abgerufen und die gelöste Nutzlast wird mit dem Formular gesendet.
 
 ### TODO
 
 - Bearbeite auf jeder bestehenden ShopBuilder-Artikelsuchseite den gespeicherten Text beider **Code**-Widgets aus dem Preset „Artikelsuche“. Füge `v-pre` zum `<span>` für Tag-Suchergebnisse, zum `<p>` für keine Suchergebnisse, zum Vorschlags-`<a>`, zum `searchString`-`<span>` in der Überschrift und zum `<p>` der Meldung für keine Suchergebnisse hinzu. Speichere die Widgets; durch erneutes Generieren der Inhalte wird ihr gespeicherter Text nicht aktualisiert.
+- Aufgrund von Änderungen an bestehenden Widgets müssen die ShopBuilder-Inhalte im Menü **Shop » ShopBuilder** über die Schaltfläche **Inhalte neu generieren** aktualisiert werden.
 
 ## v5.0.86 (2026-10-16) <a href="https://github.com/plentymarkets/plugin-ceres/compare/5.0.85...5.0.86" target="_blank" rel="noopener"><b>Übersicht aller Änderungen</b></a>
 

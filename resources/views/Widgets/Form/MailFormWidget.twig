@@ -53,6 +53,10 @@
                 <recaptcha></recaptcha>
             {{ Twig.endif() }}
 
+            {% if typeForm == 'contract-withdrawal' %}
+                <altcha></altcha>
+            {% endif %}
+
             <input
                 id="mail-form-honey_{{ formId }}"
                 class="honey"

@@ -21,10 +21,11 @@
     "build:sass:dev": "webpack --config-name styles --progress",
     "build:sass:prod": "webpack --config-name styles --env.prod --progress",
     "build:sass-vendor": "node tools/bundleSass.js",
+    "build:altcha": "node tools/copyAltcha.js",
     "lint": "npm run lint:js && npm run lint:sass",
     "lint:js": "eslint resources/js/src",
     "lint:sass": "stylelint \"resources/scss/**/*.scss\"",
-    "prebuild": "npm run build:sass-vendor",
+    "prebuild": "npm run build:sass-vendor && npm run build:altcha",
     "postbuild": "",
     "compareTranslations": "node tools/compareTranslations.js",
     "test": "npm run test:monetaryFormatter",
@@ -72,6 +73,7 @@
     "webpack-require-from": "^1.8.1"
   },
   "dependencies": {
+    "altcha": "^3.8.0",
     "bootstrap": "4.4.1",
     "core-js": "^3.6.5",
     "custom-event-polyfill": "^1.0.0",
