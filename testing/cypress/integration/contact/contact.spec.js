@@ -173,6 +173,10 @@ context("Contact Page", () =>
         cy.get(".widget-accept-privacy-policy").click();
 
         cy.get("form").invoke("attr", "data-form-type", "contract-withdrawal");
+        cy.get("form").then(($form) =>
+        {
+            $form.append("<input type=\"hidden\" name=\"altcha\" value=\"e2e-payload\">");
+        });
 
         cy.intercept("POST", "/rest/io/cancellation").as("sendContractWithdrawalForm");
 

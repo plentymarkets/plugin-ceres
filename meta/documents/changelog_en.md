@@ -5,10 +5,12 @@
 ### Added
 
 - The languages Estonian, Finnish, Irish, Croatian, Latvian, Lithuanian and Hungarian can now be selected as active languages and as browser languages in the **plentyShop LTS assistant** and in the plugin configuration. The language names are displayed in the language selection of the shop header.
+- The cancellation form is now protected against spam by an [ALTCHA](https://altcha.org) proof-of-work check. The challenge is requested from the shop API and the solved payload is sent with the form.
 
 ### TODO
 
 - On each existing ShopBuilder item-search page, edit the saved text in both **Code** widgets from the Item Search preset. Add `v-pre` to the tag-results `<span>`, the no-results `<p>`, the suggestion `<a>`, the heading's `searchString` `<span>`, and the no-results message `<p>`. Save the widgets; regenerating content alone does not update their saved text.
+- Due to changes to existing widgets, ShopBuilder content must be updated in the **Shop » ShopBuilder** menu using the **Regenerate Content** button.
 
 ## v5.0.86 (2026-10-16) <a href="https://github.com/plentymarkets/plugin-ceres/compare/5.0.85...5.0.86" target="_blank" rel="noopener"><b>Overview of all changes</b></a>
 

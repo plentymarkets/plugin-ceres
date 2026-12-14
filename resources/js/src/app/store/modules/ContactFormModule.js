@@ -162,6 +162,15 @@ const actions =
                             const formData    = serializeForm(event.target);
                             const formOptions = readFormOptions(event.target, formData);
 
+                            // The ALTCHA check must be solved before a contract withdrawal can be sent. IO rejects
+                            // contract withdrawals without the payload.
+                            if (isContractWithdrawal && !(formData.altcha && formData.altcha.value))
+                            {
+                                disableForm(event.target, false);
+                                NotificationService.warn(TranslationService.translate("Ceres::Template.contactAltchaRequired"));
+                                return;
+                            }
+
                             sendFile(event, recaptchaResponse).then((response) =>
                             {
                                 resetRecaptcha(recaptchaEl);
@@ -199,6 +208,7 @@ const actions =
                                         {
                                             resetRecaptcha(recaptchaEl);
                                             event.target.reset();
+                                            document.dispatchEvent(new CustomEvent("altchaReset"));
                                             disableForm(event.target, false);
                                             NotificationService.success(
                                                 TranslationService.translate("Ceres::Template.contactSendSuccess")
@@ -215,6 +225,7 @@ const actions =
                                         .fail(response =>
                                         {
                                             resetRecaptcha(recaptchaEl);
+                                            document.dispatchEvent(new CustomEvent("altchaReset"));
                                             disableForm(event.target, false);
                                             let errorMsgKey = "Ceres::Template.contactSendFail";
 

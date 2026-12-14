@@ -122,6 +122,7 @@ export function beforeCreate(context)
     Vue.component("last-seen-item-list", () => import("./app/components/containers/LastSeenItemList.vue"));
     Vue.component("change-email-form", () => import("./app/components/customer/ChangeEmailForm.vue"));
     Vue.component("recaptcha", ReCaptcha);
+    Vue.component("altcha", () => import("./app/components/customer/Altcha.vue"));
     Vue.component("registration", () => import("./app/components/customer/Registration.vue"));
     Vue.component("reset-password-form", () => import("./app/components/customer/ResetPasswordForm.vue"));
     Vue.component("forgot-password-modal", () => import("./app/components/customer/login/ForgotPassword.vue"));
