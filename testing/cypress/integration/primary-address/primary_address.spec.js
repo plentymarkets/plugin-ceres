@@ -1,6 +1,11 @@
 // / <reference types="cypress" />
 context("Primary Address", () =>
 {
+    // The register endpoint rejects an email that already exists and customers can't be deleted,
+    // so every run needs its own user.
+    const USER_EMAIL = `plenty-primary-address-${Date.now()}@plenty.com`;
+    const USER_PASSWORD = "TestTest00";
+
     afterEach(() =>
     {
         deleteAllAddresses();
@@ -10,9 +15,9 @@ context("Primary Address", () =>
     {
         cy.visit("/register/");
         cy.intercept("POST", "/rest/io/customer").as("registerCustomer");
-        cy.getByTestingAttr("mail-register").type("test@plenty.com", { delay: 5 });
-        cy.getByTestingAttr("password-register").type("TestTest00", { delay: 5 });
-        cy.getByTestingAttr("repeat-password-register").type("TestTest00", { delay: 15 });
+        cy.getByTestingAttr("mail-register").type(USER_EMAIL, { delay: 5 });
+        cy.getByTestingAttr("password-register").type(USER_PASSWORD, { delay: 5 });
+        cy.getByTestingAttr("repeat-password-register").type(USER_PASSWORD, { delay: 15 });
         cy.getByTestingAttr("billing-address-de-firstname").type("x").clear().type("Test", { delay: 5 });
         cy.getByTestingAttr("billing-address-de-lastname").type("x").clear().type("Test", { delay: 5 });
         cy.getByTestingAttr("billing-address-de-street").type("x").clear().type("Test1", { delay: 5 });
@@ -22,16 +27,16 @@ context("Primary Address", () =>
         cy.getByTestingAttr("privacy-policy-accept-register").first().click();
         cy.getByTestingAttr("register-submit").first().click();
         cy.wait(1000);
-        cy.visit("/my-account/");
+        cy.visit("/myaccount/");
         cy.get(".addressType1").should("have.class", "primaryAddress");
     });
 
 
     it("should add first billing address", () =>
     {
-        cy.login("test@plenty.com", "TestTest00");
+        cy.login(USER_EMAIL, USER_PASSWORD);
         cy.wait(2000);
-        cy.visit("/my-account/");
+        cy.visit("/myaccount/");
         cy.intercept("POST", "/rest/io/customer/address/?typeId=1").as("createAddress");
 
         addAddress({
@@ -80,7 +85,7 @@ context("Primary Address", () =>
     {
         cy.getByTestingAttr("billing-address-select-add").click();
         cy.getByTestingAttr("salutation-select").eq(0).select("male");
-        cy.getByTestingAttr("address-country-select").find(`select`).eq(0).select("Germany");
+        cy.getByTestingAttr("address-country-select").find(`select`).eq(0).select("1"); // countryId 1 = Germany, independent of the shop language
 
         cy.getByTestingAttr("billing-address-de-name-inputs").find(`input[name="firstName"]`)
             .type("x").clear().type(data.firstName, { delay: 15 });
