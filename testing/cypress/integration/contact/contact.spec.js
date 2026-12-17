@@ -163,7 +163,9 @@ context("Contact Page", () =>
             });
     });
 
-    it("should send form to contract withdrawal route when data-form-type is contract-withdrawal", () =>
+    // Skipped: IO verifies the ALTCHA payload server side, so the fake "e2e-payload" is rejected with a 400.
+    // Re-enable once the test shop has a real contract withdrawal page whose widget can solve a challenge.
+    it.skip("should send form to contract withdrawal route when data-form-type is contract-withdrawal", () =>
     {
         cy.get(".widget-mail-input").type(`user${new Date().valueOf()}@plentye2etest.de`, { delay: 40 });
         cy.get(".contact-form-name").type("john doe");
