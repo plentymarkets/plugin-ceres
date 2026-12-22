@@ -228,6 +228,7 @@
         "language": "{{ lang }}",
         "defaultLanguage": "{{ defaultLanguage }}",
         "decimalSeparator": "{{ config("IO.format.separator_decimal") }}",
+        "registrationRequireAltcha": {% if config("IO.registration.require_altcha") in ["true", "1"] %}true{% else %}false{% endif %},
         "urlTrailingSlash": {{ urls.appendTrailingSlash | json_encode }},
         "propertyFileUrl": "{{ services.propertyFile.getPropertyFileUrl() }}",
         "isShopBuilder": {{ isShopBuilder | default(false) | json_encode }},
