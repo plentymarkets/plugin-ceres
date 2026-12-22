@@ -1,5 +1,11 @@
 # Release Notes for plentyShop LTS
 
+## Unreleased
+
+### Added
+
+- The registration form now shows the ALTCHA spam protection when the setting "Require ALTCHA on registration" of the IO plugin is active. It needs IO of the same version.
+
 ## v5.0.87 (2026-12-17) <a href="https://github.com/plentymarkets/plugin-ceres/compare/5.0.86...5.0.87" target="_blank" rel="noopener"><b>Overview of all changes</b></a>
 
 ### TODO

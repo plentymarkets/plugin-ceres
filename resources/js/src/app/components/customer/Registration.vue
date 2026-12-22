@@ -81,6 +81,10 @@
                         :show-error="privacyPolicyShowError">
                 </accept-privacy-policy-check>
             </div>
+
+            <div class="col-12" v-if="requireAltcha">
+                <altcha></altcha>
+            </div>
         </div>
         <div class="border-top mt-2 text-right">
             <slot name="extend-overlay-buttons"></slot>
@@ -147,7 +151,8 @@ export default {
             privacyPolicyShowError: false,
             enableConfirmingPrivacyPolicy: App.config.global.registrationRequirePrivacyPolicyConfirmation,
             modalShown: false,
-            honeypot: ""
+            honeypot: "",
+            requireAltcha: App.registrationRequireAltcha === true
         };
     },
 
@@ -223,6 +228,13 @@ export default {
          */
         sendRegistration()
         {
+            if (this.requireAltcha && !this.getAltchaPayload())
+            {
+                NotificationService.warn(this.$translate("Ceres::Template.contactAltchaRequired"));
+
+                return;
+            }
+
             const userObject = this.getUserObject();
 
             this.isDisabled = true;
@@ -261,14 +273,39 @@ export default {
                         ).closeAfter(10000);
                     }
 
+                    this.resetAltcha();
                     this.isDisabled = false;
                 })
                 .fail((error) =>
                 {
                     NotificationService.error(error.error).closeAfter(10000);
 
+                    this.resetAltcha();
                     this.isDisabled = false;
                 });
+        },
+
+        /**
+         * The solved ALTCHA payload of the widget, which keeps it in a hidden field of the form.
+         * @returns {string}
+         */
+        getAltchaPayload()
+        {
+            const form = this.$refs.registrationForm;
+            const field = isNullOrUndefined(form) ? null : form.querySelector("input[name=\"altcha\"]");
+
+            return field ? field.value : "";
+        },
+
+        /**
+         * Challenges are single use, so the widget needs a new one after every submission.
+         */
+        resetAltcha()
+        {
+            if (this.requireAltcha)
+            {
+                document.dispatchEvent(new CustomEvent("altchaReset"));
+            }
         },
 
         setAddressDataField({ field, value })
@@ -303,6 +340,11 @@ export default {
             if (!this.guestMode)
             {
                 userObject.contact.password = this.password;
+            }
+
+            if (this.requireAltcha)
+            {
+                userObject.altcha = this.getAltchaPayload();
             }
 
             if (!this.isSimpleRegistration)
